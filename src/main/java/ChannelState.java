@@ -1,19 +1,19 @@
 /**
  *
  */
-public class Channel {
+public class ChannelState {
     private int channelID;
     private String name;
     private boolean muted;
     private float faderDb;
-    private float pan;
+    private float panValue;
 
-    public Channel(String name, int channelID) {
+    public ChannelState(int channelID, String name) {
         this.channelID = channelID;
         this.name = name;
         this.muted = false;
+        this.panValue = 0.0f;
         this.faderDb = 0.0f;
-        this.pan = 0.0f;
     }
 
 
@@ -21,13 +21,13 @@ public class Channel {
     public void setChannelID(int channelID) { this.channelID = channelID; }
 
     public String getName() { return name; }
-    public void setChannel(String name) { this.name = name; }
+    public void setName(String name) { this.name = name; }
 
     public boolean isMuted() { return muted; }
     public void setMuted(boolean muted) { this.muted = muted; }
 
-    public float getPan() {return pan; }
-    public void setPan(float pan) { this.pan = pan; }
+    public float getPanValue() {return panValue; }
+    public void setPanValue(float panValue) { this.panValue = panValue; }
 
     public float getFaderDb() { return faderDb; }
     public void setFaderDb(float faderDb) { this.faderDb = faderDb; }
