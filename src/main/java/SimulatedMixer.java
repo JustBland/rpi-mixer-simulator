@@ -1,46 +1,33 @@
-import java.nio.channels.Channel;
-
 /**
  *
  */
 public class SimulatedMixer implements Mixer {
-    private MixerState state;
-    private int ChannelCount;
-    private ChannelState[] channels;
+    private final MixerState state;
 
-    public SimulatedMixer(int ChannelCount) {
-        this.ChannelCount = ChannelCount;
-        this.channels = new ChannelState[ChannelCount];
-        initChannels(channels);
+    public SimulatedMixer(int channelCount) {
+        this.state = new MixerState(channelCount);
     }
 
     @Override
     public MixerState getState() { return this.state; }
 
     @Override
-    public void setMute(int channelID, boolean muted) {
-        channels[channelID].setMuted(muted);
+    public ChannelState getChannel(int channelId) {
+        return state.getChannel(channelId);
     }
 
     @Override
-    public void setPanValue(int channelID, float panValue) {
-        channels[channelID].setPanValue(panValue);
+    public void setMute(int channelId, boolean mute) {
+        state.getChannel(channelId).setMute(mute);
     }
 
     @Override
-    public void setFaderDb(int channelID, float faderDb) {
-        channels[channelID].setFaderDb(faderDb);
+    public void setPan(int channelId, float panValue) {
+        state.getChannel(channelId).setPanValue(panValue);
     }
 
-    /**
-     * initChannels: Initialize all channels to a default state.
-     */
-    private void initChannels(ChannelState[] channels) {
-        int i = 0;
-
-        for ( ChannelState channel : channels ) {
-            channel = new ChannelState(i, "Channel " + (i + 1));
-            i++;
-        }
+    @Override
+    public void setFader(int channelId, float faderDb) {
+        state.getChannel(channelId).setFaderDb(faderDb);
     }
 }
