@@ -4,7 +4,8 @@
 public interface Mixer {
     MixerState getState();
 
-    void setMute(int channelID, boolean muted);
-    void setPanValue(int channelID, float panValue);
-    void setFaderDb(int channelID, float faderDb);
+    ChannelState getChannel(int channelId);
+    void setMute(int channelId, boolean muted);
+    void setPan(int channelId, float panValue);
+    void setFader(int channelId, float faderDb);
 }
