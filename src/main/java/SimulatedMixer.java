@@ -30,4 +30,9 @@ public class SimulatedMixer implements Mixer {
     public void setFader(int channelId, float faderDb) {
         state.getChannel(channelId).setFaderDb(faderDb);
     }
+
+    @Override
+    public String toString() {
+        return state.toString();
+    }
 }

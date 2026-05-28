@@ -9,27 +9,60 @@ public class ChannelState {
     private float panValue;
 
     public ChannelState(int channelId, String name) {
-        this.channelId = channelId;
-        this.name = name;
-        this.mute = false;
-        this.panValue = 0.0f;
-        this.faderDb = 0.0f;
+        if (channelId < 0) {
+            throw new IllegalArgumentException("Invalid channel ID number: " +
+                    "value cannot be lower than 0");
+        }
+        else { this.channelId = channelId; }
+
+        setName(name);
+        setMute(false);
+        setPanValue(0.0f);
+        setFaderDb(0.0f);
     }
 
-
+    /*
+     * ACCESSORS
+     */
     public int getChannelId() { return channelId; }
 
     public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
 
     public boolean isMuted() { return mute; }
-    public void setMute(boolean mute) { this.mute = mute; }
 
     public float getPan() {return panValue; }
-    public void setPanValue(float panValue) { this.panValue = panValue; }
 
     public float getFaderDb() { return faderDb; }
-    public void setFaderDb(float faderDb) { this.faderDb = faderDb; }
 
+    /*
+     * MUTATORS
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
 
+    public void setMute(boolean mute) {
+        this.mute = mute;
+    }
+
+    public void setPanValue(float panValue) {
+        if (panValue < -1.0f) { this.panValue = -1.0f; }
+        else if (panValue > 1.0f) { this.panValue = 1.0f; }
+        else { this.panValue = panValue; }
+    }
+
+    public void setFaderDb(float faderDb) {
+        this.faderDb = faderDb;
+    }
+
+    /*
+     * METHODS
+     */
+    @Override
+    public String toString() {
+        return this.getName()
+                + " --> Muted: " + this.isMuted()
+                + " - Pan: " + this.getPan()
+                + " - Db: "  + this.getFaderDb();
+    }
 }
