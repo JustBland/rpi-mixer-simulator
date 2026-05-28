@@ -1,5 +1,9 @@
 /**
- *
+ * <p>
+ *     {@code ChannelState} is responsible for monitoring the state of every
+ *     individual channel in a Mixer object. Each channel's data is modified,
+ *     stored, and accessed through a ChannelState object.
+ * </p>
  */
 public class ChannelState {
     final private int channelId;

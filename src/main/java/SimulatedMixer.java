@@ -1,5 +1,15 @@
 /**
- *
+ * <p>
+ *     {@code SimulatedMixer} simulates a digital audio mixer. Implements the
+ *     mixer interface, providing a few basic channel strip functions: mute,
+ *     pan, and the fader. Each object constructed requires a specified channel
+ *     count. standard real-world mixer consoles usually have counts that are
+ *     multiples of 8, i.e., 8, 16, 24, 32, etc.
+ * </p>
+ * <p>
+ *     This class was tested on a Raspberry Pi 5 and is therefore intended to
+ *     be used with such hardware.
+ * </p>
  */
 public class SimulatedMixer implements Mixer {
     private final MixerState state;
