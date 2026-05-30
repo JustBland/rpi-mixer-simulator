@@ -4,6 +4,8 @@
  *     Establishes basic channel functionality: Mute, pan, and the fader.
  * </p>
  */
+package mixer;
+
 public interface Mixer {
     MixerState   getState();
     ChannelState getChannel(int channelId);

@@ -1,6 +1,6 @@
 /**
  * <p>
- *     {@code SimulatedMixer} simulates a digital audio mixer. Implements the
+ *     {@code mixer.SimulatedMixer} simulates a digital audio mixer. Implements the
  *     mixer interface, providing a few basic channel strip functions: mute,
  *     pan, and the fader. Each object constructed requires a specified channel
  *     count. standard real-world mixer consoles usually have counts that are
@@ -11,6 +11,8 @@
  *     be used with such hardware.
  * </p>
  */
+package mixer;
+
 public class SimulatedMixer implements Mixer {
     private final MixerState state;
 

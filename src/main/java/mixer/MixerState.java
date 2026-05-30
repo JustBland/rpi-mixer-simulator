@@ -6,6 +6,8 @@
  *     an array of {@code ChannelState} objects to accomplish this purpose.
  * </p>
  */
+package mixer;
+
 public class MixerState {
     final private ChannelState[] channels;
 

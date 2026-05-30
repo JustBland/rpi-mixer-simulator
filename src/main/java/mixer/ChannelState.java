@@ -5,6 +5,8 @@
  *     stored, and accessed through a ChannelState object.
  * </p>
  */
+package mixer;
+
 public class ChannelState {
     final private int   channelId;  // ID number in name; i.e., 1 in "Channel 1"
     private String      name;       // Name of channel

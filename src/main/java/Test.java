@@ -1,6 +1,8 @@
 /**
  *
  */
+import mixer.SimulatedMixer;
+
 public class Test {
     public static void main(String[] args) {
         SimulatedMixer mixer = new SimulatedMixer(32);
