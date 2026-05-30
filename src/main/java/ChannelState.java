@@ -6,11 +6,11 @@
  * </p>
  */
 public class ChannelState {
-    final private int channelId;
-    private String name;
-    private boolean mute;
-    private float faderDb;
-    private float panValue;
+    final private int   channelId;  // ID number in name; i.e., 1 in "Channel 1"
+    private String      name;       // Name of channel
+    private boolean     mute;       // Tracks whether channel is muted or not
+    private float       faderDb;    // dBV (decibel volt) value
+    private float       panValue;   // Decimal -1.0 to 1.0 for 100% L to 100% R
 
     public ChannelState(int channelId, String name) {
         if (channelId < 0) {
@@ -55,6 +55,8 @@ public class ChannelState {
         else { this.panValue = panValue; }
     }
 
+    // Measured in dBv; mixer simulates voltage and calculates accordingly
+    // Values range from -80 dbv to +10 dBv, or 0.0001 V to ~3.1623 V
     public void setFaderDb(float faderDb) {
         this.faderDb = faderDb;
     }
