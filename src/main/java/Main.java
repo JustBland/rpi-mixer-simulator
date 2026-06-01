@@ -1,13 +1,16 @@
 /**
  *
  */
+import com.fasterxml.jackson.databind.*;
 import mixer.SimulatedMixer;
+import server.*;
 
-public class Test {
-    public static void main(String[] args) {
+public class Main {
+    public static void main(String[] args) throws Exception {
         SimulatedMixer mixer = new SimulatedMixer(32);
+        ObjectMapper mapper = new ObjectMapper();
 
-        System.out.println(mixer);
+        // System.out.println(mixer);
 
         mixer.setMute(1, true);
         mixer.setMute(7, true);
@@ -30,6 +33,12 @@ public class Test {
         mixer.setFader(24, -15.0f);
         mixer.setFader(32, -80.0f);
 
-        System.out.println(mixer);
+        InitialStateMessage initialState =
+                new InitialStateMessage("INITIAL_STATE", mixer.getState());
+
+        System.out.println(mapper.writerWithDefaultPrettyPrinter()
+                .writeValueAsString(initialState));
+
+        // System.out.println(mixer);
     }
 }
