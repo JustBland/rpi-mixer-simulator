@@ -5,8 +5,8 @@ package server;
 import mixer.*;
 
 public class InitialStateMessage implements Message {
-    MixerState mixerState;
-    String     type;
+    private final MixerState mixerState;
+    private final String     type;
 
     public InitialStateMessage(String type, MixerState mixerState) {
         this.type = type;
