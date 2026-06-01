@@ -20,6 +20,10 @@ public class MixerState {
         }
     }
 
+    public ChannelState[] getChannels() {
+        return channels;
+    }
+
     public ChannelState getChannel(int channelId) {
         return channels[channelId - 1];
     }

@@ -9,6 +9,7 @@ package mixer;
 public interface Mixer {
     MixerState   getState();
     ChannelState getChannel(int channelId);
+    int getChannelCount();
 
     void setMute(int channelId, boolean muted);
     void setPan(int channelId, float panValue);
