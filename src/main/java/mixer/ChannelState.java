@@ -8,11 +8,11 @@
 package mixer;
 
 public class ChannelState {
-    final private int   channelId;  // ID number in name; i.e., 1 in "Channel 1"
-    private String      name;       // Name of channel
-    private boolean     mute;       // Tracks whether channel is muted or not
-    private float       faderDb;    // dBV (decibel volt) value
-    private float       panValue;   // Decimal -1.0 to 1.0 for 100% L to 100% R
+    final private int channelId;  // ID number in name; i.e., 1 in "Channel 1"
+    private String    name;       // Name of channel
+    private boolean   mute;       // Tracks whether channel is muted or not
+    private float     faderDb;    // dBV (decibel volt) value
+    private float     panValue;   // Decimal -1.0 to 1.0 for 100% L to 100% R
 
     public ChannelState(int channelId, String name) {
         if (channelId < 0) {
@@ -24,12 +24,10 @@ public class ChannelState {
         setName(name);
         setMute(false);
         setPanValue(0.0f);
-        setFaderDb(0.0f);
+        setFaderDb(-80.0f);
     }
 
-    /*
-     * ACCESSORS
-     */
+    /* ACCESSORS */
     public int getChannelId() { return channelId; }
 
     public String getName() { return name; }
@@ -40,9 +38,7 @@ public class ChannelState {
 
     public float getFaderDb() { return faderDb; }
 
-    /*
-     * MUTATORS
-     */
+    /* MUTATORS */
     public void setName(String name) {
         this.name = name;
     }
@@ -60,12 +56,12 @@ public class ChannelState {
     // Measured in dBv; mixer simulates voltage and calculates accordingly
     // Values range from -80 dbv to +10 dBv, or 0.0001 V to ~3.1623 V
     public void setFaderDb(float faderDb) {
-        this.faderDb = faderDb;
+        if (faderDb < -80.0f) { this.faderDb = -80.0f; }
+        else if (faderDb > 10.0f) { this.faderDb = 10.0f; }
+        else { this.faderDb = faderDb; }
     }
 
-    /*
-     * METHODS
-     */
+    /* METHODS */
     @Override
     public String toString() {
         return this.getName()

@@ -7,7 +7,7 @@ import server.*;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        SimulatedMixer mixer = new SimulatedMixer(32);
+        SimulatedMixer mixer = new SimulatedMixer(8);
         ObjectMapper mapper = new ObjectMapper();
 
         // System.out.println(mixer);
@@ -36,9 +36,22 @@ public class Main {
         InitialStateMessage initialState =
                 new InitialStateMessage("INITIAL_STATE", mixer.getState());
 
+        JsonNode root = mapper.readTree(
+                mapper.writeValueAsString(initialState));
+
         System.out.println(mapper.writerWithDefaultPrettyPrinter()
                 .writeValueAsString(initialState));
 
-        // System.out.println(mixer);
+//        System.out.println(root.get("type").asText());
+//
+//        JsonNode channels = root.get("channels");
+//
+//        JsonNode firstChannel = channels.get(0);
+//
+//        System.out.println(firstChannel.get("channelId").asInt());
+//        System.out.println(firstChannel.get("name").asText());
+//        System.out.println(firstChannel.get("muted").asBoolean());
+//        System.out.println(firstChannel.get("faderDb").asDouble());
+//        System.out.println(firstChannel.get("pan").asDouble());
     }
 }
