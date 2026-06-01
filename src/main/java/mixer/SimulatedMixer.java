@@ -15,9 +15,11 @@ package mixer;
 
 public class SimulatedMixer implements Mixer {
     private final MixerState state;
+    private final int channelCount;
 
     public SimulatedMixer(int channelCount) {
         this.state = new MixerState(channelCount);
+        this.channelCount = channelCount;
     }
 
     @Override
@@ -26,6 +28,10 @@ public class SimulatedMixer implements Mixer {
     @Override
     public ChannelState getChannel(int channelId) {
         return state.getChannel(channelId);
+    }
+
+    public int getChannelCount() {
+        return this.channelCount;
     }
 
     @Override
