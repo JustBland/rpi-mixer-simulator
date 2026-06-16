@@ -1,6 +1,6 @@
 package server.messages;
 
-import mixer.MixerState;
+import mixer.*;
 
 public class InitialStateMessage implements Message {
     private final MixerState mixerState;
@@ -11,8 +11,8 @@ public class InitialStateMessage implements Message {
         this.mixerState = mixerState;
     }
 
+    // GETTERS
     @Override
-    public String getType() {
-        return this.type;
-    }
+    public String getType() { return this.type; }
+    public MixerState getState() { return this.mixerState; }
 }
