@@ -11,7 +11,7 @@ public class Main {
         SimulatedMixer mixer = new SimulatedMixer(8);
         ObjectMapper mapper = new ObjectMapper();
 
-         System.out.println(mixer);
+        System.out.println(mixer);
 
         mixer.setMute(1, true);
         mixer.setMute(7, true);
@@ -44,7 +44,7 @@ public class Main {
 
         System.out.println(root.get("type").asText());
 
-        JsonNode channels = root.get("channels");
+        JsonNode channels = root.get("state").get("channels");
 
         JsonNode firstChannel = channels.get(0);
 

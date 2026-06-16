@@ -9,11 +9,19 @@ package server;
 import java.net.*;
 import java.nio.ByteBuffer;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.*;
+import mixer.SimulatedMixer;
+import server.messages.*;
+
 import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
 import org.java_websocket.WebSocket;
 
 public class SimpleServer extends WebSocketServer {
+    SimulatedMixer mixer;
+    ObjectMapper mapper = new ObjectMapper();
+    JsonNode root;
 
     public SimpleServer(InetSocketAddress address) {
         super(address);
@@ -21,10 +29,17 @@ public class SimpleServer extends WebSocketServer {
 
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
+        InitialStateMessage initialState = new InitialStateMessage(mixer.getState());
+
+        try { this.root = mapper.readTree( mapper.writeValueAsString(initialState)); }
+        catch (JsonProcessingException e) { throw new RuntimeException(e); }
+
         // This method sends a message to the new client
         conn.send("Welcome to the server!");
+        conn.send(root.asText());
+
         // This method sends a message to all clients connected
-        broadcast( "new connection: " + handshake.getResourceDescriptor() );
+        broadcast("new connection: " + handshake.getResourceDescriptor());
         System.out.println("new connection to " + conn.getRemoteSocketAddress());
     }
 
@@ -60,7 +75,7 @@ public class SimpleServer extends WebSocketServer {
 
 
     public static void main(String[] args) {
-        int port = 8887;
+        int port = 80;
 
         WebSocketServer server = new SimpleServer(
                 new InetSocketAddress("0.0.0.0", port));
