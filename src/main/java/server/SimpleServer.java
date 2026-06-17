@@ -29,18 +29,27 @@ public class SimpleServer extends WebSocketServer {
 
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
-        InitialStateMessage initialState = new InitialStateMessage(mixer.getState());
+        try {
+		InitialStateMessage initialState = 
+			new InitialStateMessage(mixer.getState());
 
-        try { this.root = mapper.readTree( mapper.writeValueAsString(initialState)); }
-        catch (JsonProcessingException e) { throw new RuntimeException(e); }
+        	String json = mapper.writerWithDefaultPrettyPrinter()
+			.writeValueAsString(initialState);
+		
+		// This method sends a message to the new client
+        	conn.send("Welcome to the server!");
+       		conn.send(json);
 
-        // This method sends a message to the new client
-        conn.send("Welcome to the server!");
-        conn.send(root.asText());
+        	// This method sends a message to all clients connected
+        	broadcast("new connection: " + handshake.getResourceDescriptor());
+        	System.out.println("new connection to " + conn.getRemoteSocketAddress());
+	
+	} catch (JsonProcessingException e) { 
+		System.out.println("ERROR: Could not serialize mixer state.");
+		e.printStackTrace();
 
-        // This method sends a message to all clients connected
-        broadcast("new connection: " + handshake.getResourceDescriptor());
-        System.out.println("new connection to " + conn.getRemoteSocketAddress());
+		if (conn != null) { conn.send("could not send initial state."); }
+       	}
     }
 
     @Override
@@ -51,10 +60,8 @@ public class SimpleServer extends WebSocketServer {
 
     @Override
     public void onMessage(WebSocket conn, String message) {
-        try {
-            System.out.println("received message from "
-                    + conn.getRemoteSocketAddress() + ": " + message);
-        } catch (NullPointerException e) { throw new RuntimeException(e); }
+        System.out.println("received message from "
+                + conn.getRemoteSocketAddress() + ": " + message);
     }
 
     @Override
@@ -65,8 +72,8 @@ public class SimpleServer extends WebSocketServer {
 
     @Override
     public void onError(WebSocket conn, Exception ex) {
-        System.err.println("an error occurred on connection "
-                + conn.getRemoteSocketAddress()  + ":" + ex);
+	System.err.println("an error occurred on connection "
+            + conn.getRemoteSocketAddress()  + ":" + ex); 
     }
 
     @Override
@@ -77,7 +84,7 @@ public class SimpleServer extends WebSocketServer {
 
 
     public static void main(String[] args) {
-        int port = 80;
+        int port = 8887;
 
         WebSocketServer server = new SimpleServer(
                 new InetSocketAddress("0.0.0.0", port));
