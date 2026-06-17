@@ -59,9 +59,28 @@ public class SimpleServer extends WebSocketServer {
     }
 
     @Override
-    public void onMessage(WebSocket conn, String message) {
-        System.out.println("received message from "
-                + conn.getRemoteSocketAddress() + ": " + message);
+    public void onMessage(WebSocket conn, String message) { 
+	try {
+		JsonNode root = mapper.readTree(message);
+
+        	String json = mapper.writeValueAsString(root);
+		
+		// This method receives and prints a message from the client	
+        	System.out.println("received message from "
+			+ conn.getRemoteSocketAddress() + ": " + message);
+		System.out.println();
+       		conn.send(json);
+
+        	// This method sends a message to all clients connected
+        	// broadcast("new connection: " + handshake.getResourceDescriptor());
+        	// System.out.println("new connection to " + conn.getRemoteSocketAddress());
+	
+	} catch (JsonProcessingException e) { 
+		System.out.println("ERROR: Could not serialize incoming message.");
+		e.printStackTrace();
+
+		if (conn != null) { conn.send("could not serialize received message."); }
+       	}
     }
 
     @Override
