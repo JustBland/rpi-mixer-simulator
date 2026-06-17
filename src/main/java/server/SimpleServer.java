@@ -51,8 +51,10 @@ public class SimpleServer extends WebSocketServer {
 
     @Override
     public void onMessage(WebSocket conn, String message) {
-        System.out.println("received message from "
-                + conn.getRemoteSocketAddress() + ": " + message);
+        try {
+            System.out.println("received message from "
+                    + conn.getRemoteSocketAddress() + ": " + message);
+        } catch (NullPointerException e) { throw new RuntimeException(e); }
     }
 
     @Override
