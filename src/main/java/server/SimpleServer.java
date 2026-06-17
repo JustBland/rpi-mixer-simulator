@@ -19,7 +19,7 @@ import org.java_websocket.server.WebSocketServer;
 import org.java_websocket.WebSocket;
 
 public class SimpleServer extends WebSocketServer {
-    SimulatedMixer mixer;
+    SimulatedMixer mixer = new SimulatedMixer(8);
     ObjectMapper mapper = new ObjectMapper();
     JsonNode root;
 
