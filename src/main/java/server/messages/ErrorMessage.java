@@ -5,10 +5,12 @@ import mixer.MixerState;
 public class ErrorMessage implements Message {
     private final String type;
     private final int    channelId;
+    private final String errorMessage;
 
-    public ErrorMessage(int channelId) {
+    public ErrorMessage(int channelId, String errorMessage) {
         this.type = "ERROR";
-	this.channelId = channelId; 
+	    this.channelId = channelId;
+        this.errorMessage = errorMessage;
     }
 
     // GETTERS
