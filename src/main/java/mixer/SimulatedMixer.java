@@ -30,6 +30,9 @@ public class SimulatedMixer implements Mixer {
         return state.getChannel(channelId);
     }
 
+    @Override
+    public ChannelState[] getChannels() { return this.state.getChannels(); }
+
     public int getChannelCount() {
         return this.channelCount;
     }
