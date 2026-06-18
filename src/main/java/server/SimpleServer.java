@@ -72,7 +72,8 @@ public class SimpleServer extends WebSocketServer {
 
             switch(type) {
                 case "ERROR":
-                    conn.send("Error processing JSON: no valid type provided");
+                    conn.send("[ERROR] Channel " + root.get("channelId").asText()
+                            + ": " + root.get("errorMessage").asText());
                     break;
                 case "SET_MUTE":
                     mixer.setMute(root.get("channelId").asInt(),
@@ -87,6 +88,7 @@ public class SimpleServer extends WebSocketServer {
                             (float)root.get("faderDb").asDouble());
                     break;
                 default:
+                    conn.send("[ERROR] error processing JSON: No valid message type found");
                     break;
             }
        		    conn.send(json);
