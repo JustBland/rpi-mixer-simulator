@@ -21,7 +21,6 @@ import org.java_websocket.WebSocket;
 public class SimpleServer extends WebSocketServer {
     SimulatedMixer mixer = new SimulatedMixer(8);
     ObjectMapper mapper = new ObjectMapper();
-    JsonNode root;
 
     public SimpleServer(InetSocketAddress address) {
         super(address);
@@ -60,26 +59,44 @@ public class SimpleServer extends WebSocketServer {
 
     @Override
     public void onMessage(WebSocket conn, String message) { 
-	try {
-		JsonNode root = mapper.readTree(message);
+	    try {
+		    JsonNode root = mapper.readTree(message);
+            JsonNode channels = mapper.readTree(mapper.writeValueAsString(
+                    mixer.getChannels()));
 
-        	String json = mapper.writeValueAsString(root);
+            String json = mapper.writeValueAsString(channels);
+            // String type = root.get("type").asText();
+
 		
-		// This method receives and prints a message from the client	
-        	System.out.println("received message from "
-			+ conn.getRemoteSocketAddress() + ": " + message);
-		System.out.println();
-       		conn.send(json);
+		    // This method receives and prints a message from the client
+            System.out.println("received message from "
+			    + conn.getRemoteSocketAddress() + ": " + message);
+
+            switch(type) {
+                case "ERROR":
+                    conn.send("Error processing JSON: no valid type provided");
+                    break;
+                case "SET_MUTE":
+                    mixer.setMute();
+                    break;
+                case "SET_PAN":
+                    break;
+                case "SET_FADER":
+                    break;
+                default:
+                    break;
+            }
+       		    conn.send(json);
 
         	// This method sends a message to all clients connected
         	// broadcast("new connection: " + handshake.getResourceDescriptor());
         	// System.out.println("new connection to " + conn.getRemoteSocketAddress());
 	
-	} catch (JsonProcessingException e) { 
-		System.out.println("ERROR: Could not serialize incoming message.");
-		e.printStackTrace();
+	    } catch (JsonProcessingException e) {
+		    System.out.println("ERROR: Could not serialize incoming message.");
+		    e.printStackTrace();
 
-		if (conn != null) { conn.send("could not serialize received message."); }
+		    if (conn != null) { conn.send("could not serialize received message."); }
        	}
     }
 
