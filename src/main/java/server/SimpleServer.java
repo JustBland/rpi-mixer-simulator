@@ -63,10 +63,8 @@ public class SimpleServer extends WebSocketServer {
 		    JsonNode root = mapper.readTree(message);
             JsonNode channels = mapper.readTree(mapper.writeValueAsString(
                     mixer.getChannels()));
-
             String json = mapper.writeValueAsString(channels);
             String type = root.get("type").asText();
-
 		
 		    // This method receives and prints a message from the client
             System.out.println("received message from "
@@ -77,11 +75,16 @@ public class SimpleServer extends WebSocketServer {
                     conn.send("Error processing JSON: no valid type provided");
                     break;
                 case "SET_MUTE":
-                    // mixer.setMute();
+                    mixer.setMute(root.get("channelId").asInt(),
+                                  root.get("isMuted").asBoolean());
                     break;
                 case "SET_PAN":
+                    mixer.setPan(root.get("channelId").asInt(),
+                            (float)root.get("panValue").asDouble());
                     break;
                 case "SET_FADER":
+                    mixer.setFader(root.get("channelId").asInt(),
+                            (float)root.get("faderDb").asDouble());
                     break;
                 default:
                     break;
