@@ -1,7 +1,5 @@
 package server.messages;
 
-import mixer.MixerState;
-
 public class SetFaderMessage implements Message {
     private final String type;
     private final int    channelId;

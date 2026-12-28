@@ -1,7 +1,5 @@
 package server.messages;
 
-import mixer.MixerState;
-
 public class ErrorMessage implements Message {
     private final String type;
     private final int    channelId;
@@ -19,4 +17,6 @@ public class ErrorMessage implements Message {
 
     @Override
     public int getChannelId() { return this.channelId; }
+
+    public String getErrorMessage() { return this.errorMessage; }
 }

@@ -6,7 +6,7 @@ public class SetPanMessage implements Message {
     private final float  panValue;
 
     public SetPanMessage(int channelId, float panValue) {
-        this.type = "SET_FADER";
+        this.type = "SET_PAN";
 	this.channelId = channelId;
         this.panValue = panValue;
     }
@@ -18,5 +18,5 @@ public class SetPanMessage implements Message {
     @Override
     public int getChannelId() { return this.channelId; }
     
-    public float getFaderDb() { return this.panValue; }
+    public float getPanValue() { return this.panValue; }
 }
