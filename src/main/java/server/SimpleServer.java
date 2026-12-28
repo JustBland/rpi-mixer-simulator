@@ -29,19 +29,17 @@ public class SimpleServer extends WebSocketServer {
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
         try {
-		InitialStateMessage initialState = 
-			new InitialStateMessage(mixer.getState());
+		    InitialStateMessage initialState = new InitialStateMessage(mixer.getState());
 
-        	String json = mapper.writerWithDefaultPrettyPrinter()
-			.writeValueAsString(initialState);
+            String json = mapper.writerWithDefaultPrettyPrinter()
+			              .writeValueAsString(initialState);
 		
 		// This method sends a message to the new client
-        	conn.send("Welcome to the server!");
-       		conn.send(json);
+       	    conn.send(json);
 
-        	// This method sends a message to all clients connected
-        	broadcast("new connection: " + handshake.getResourceDescriptor());
-        	System.out.println("new connection to " + conn.getRemoteSocketAddress());
+        // This method sends a message to all clients connected
+        	// broadcast("new connection: " + handshake.getResourceDescriptor());
+        	// System.out.println("new connection to " + conn.getRemoteSocketAddress());
 	
 	} catch (JsonProcessingException e) { 
 		System.out.println("ERROR: Could not serialize mixer state.");
@@ -61,9 +59,6 @@ public class SimpleServer extends WebSocketServer {
     public void onMessage(WebSocket conn, String message) { 
 	    try {
 		    JsonNode root = mapper.readTree(message);
-            JsonNode channels = mapper.readTree(mapper.writeValueAsString(
-                    mixer.getChannels()));
-            String json = mapper.writeValueAsString(channels);
             String type = root.get("type").asText();
 		
 		    // This method receives and prints a message from the client
@@ -91,11 +86,9 @@ public class SimpleServer extends WebSocketServer {
                     conn.send("[ERROR] error processing JSON: No valid message type found");
                     break;
             }
-       		    conn.send(json);
-
-        	// This method sends a message to all clients connected
-        	// broadcast("new connection: " + handshake.getResourceDescriptor());
-        	// System.out.println("new connection to " + conn.getRemoteSocketAddress());
+       		
+            String json = mapper.writeValueAsString(mixer.getChannels());
+            broadcast(json);
 	
 	    } catch (JsonProcessingException e) {
 		    System.out.println("ERROR: Could not serialize incoming message.");
