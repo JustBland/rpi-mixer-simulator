@@ -25,7 +25,7 @@ public class MixerState {
     }
 
     public ChannelState getChannel(int channelId) {
-        return channels[channelId - 1];
+        return channels[channelId];
     }
 
     public int getChannelCount() { return channels.length; }
